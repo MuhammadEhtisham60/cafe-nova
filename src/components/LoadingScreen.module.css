@@ -1,0 +1,62 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--papaya-whip);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: inset(0% 0% 0% 0%);
+  pointer-events: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.emblemWrap {
+  position: relative;
+  width: clamp(220px, 34vw, 320px);
+  height: clamp(190px, 28vw, 250px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.logoBox {
+  position: relative;
+  z-index: 1;
+}
+
+.track {
+  width: 180px;
+  height: 1px;
+  background-color: rgba(23, 19, 18, 0.16);
+  overflow: hidden;
+}
+
+.bar {
+  width: 100%;
+  height: 100%;
+  background-color: var(--molten-lava);
+  transform-origin: left center;
+}
+
+.caption {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}

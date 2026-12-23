@@ -1,0 +1,110 @@
+.frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--deep-space-dark);
+}
+
+.cream {
+  background-color: var(--cream-soft);
+  color: var(--ink);
+}
+
+.dark {
+  background-color: var(--deep-space-dark);
+  color: var(--papaya-whip);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.9s var(--ease-luxury), filter 0.6s var(--ease-luxury);
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background: radial-gradient(
+      circle at 25% 20%,
+      rgba(120, 0, 0, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(circle at 80% 85%, rgba(102, 155, 188, 0.14), transparent 55%);
+}
+
+.cream .placeholder {
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(120, 0, 0, 0.08),
+      transparent 62%
+    ),
+    linear-gradient(155deg, #fff6e4 0%, #f1dec0 100%);
+}
+
+.dark .placeholder {
+  background: radial-gradient(
+      circle at 25% 20%,
+      rgba(120, 0, 0, 0.25),
+      transparent 62%
+    ),
+    linear-gradient(155deg, #003049 0%, #001a29 100%);
+}
+
+.innerBorder {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(120, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.25rem;
+  gap: 0.7rem;
+}
+
+.dark .innerBorder {
+  border-color: rgba(253, 240, 213, 0.22);
+}
+
+.monogram {
+  font-family: var(--font-label);
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  letter-spacing: 0.28em;
+  opacity: 0.78;
+}
+
+.divider {
+  width: 34px;
+  height: 1px;
+  background-color: var(--molten-lava);
+  opacity: 0.65;
+}
+
+.dark .divider {
+  background-color: var(--steel-blue);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 1.4vw, 1.25rem);
+  font-style: italic;
+  line-height: 1.3;
+  max-width: 24ch;
+}
+
+.hint {
+  font-family: var(--font-label);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  max-width: 28ch;
+  line-height: 1.5;
+}

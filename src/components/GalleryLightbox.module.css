@@ -1,0 +1,116 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background-color: rgba(0, 20, 32, 0.94);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 1120px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.closeBtn {
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(253, 240, 213, 0.3);
+  background: transparent;
+  color: var(--papaya-whip);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.closeBtn:hover {
+  background-color: var(--molten-lava);
+  border-color: var(--molten-lava);
+}
+
+.mediaWrap {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.6rem, 2vw, 1.5rem);
+}
+
+.frame {
+  max-height: 70vh;
+  max-width: 100%;
+  margin-inline: auto;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(253, 240, 213, 0.16);
+}
+
+.frame > div {
+  max-height: 70vh;
+}
+
+.navBtn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(253, 240, 213, 0.28);
+  background: rgba(0, 31, 48, 0.65);
+  color: var(--papaya-whip);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.navBtn:hover {
+  background-color: var(--molten-lava);
+  border-color: var(--molten-lava);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  color: var(--papaya-whip);
+  border-top: 1px solid var(--border-cream);
+  padding-top: 1.15rem;
+}
+
+.counter {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.26em;
+  color: var(--steel-blue);
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+
+.caption {
+  font-size: 0.88rem;
+  color: rgba(253, 240, 213, 0.72);
+  margin-top: 0.25rem;
+}
+
+.category {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--steel-blue);
+}
