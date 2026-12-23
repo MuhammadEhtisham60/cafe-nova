@@ -1558,6 +1558,37 @@ export function getItemDisplayPrice(item) {
   return formatPKR(item.price);
 }
 
+export const CATEGORY_FALLBACK_IMAGES = {
+  'espresso-hot-beverages': '/images/menu/cappuccino.webp',
+  'cold-drinks': '/images/menu/mint-margarita.webp',
+  'cold-bar': '/images/menu/mojito.webp',
+  desserts: '/images/menu/molten-lava.webp',
+  'rice-noodles': '/images/menu/masala-fried-rice.webp',
+  tandoor: '/images/menu/butter-croissant.webp',
+  'raita-salad': '/images/menu/fresh-salad.webp',
+  continental: '/images/menu/pistachio-crusted-fish.webp',
+  pizza: '/images/menu/bone-fire-pizza.webp',
+  'burger-sandwich': '/images/menu/double-smash-beef-burger.webp',
+  chinese: '/images/menu/chicken-chowmein.webp',
+  'continental-salad': '/images/menu/thai-crunchy-salad.webp',
+  'beef-steak': '/images/menu/bone-marrow-steak.webp',
+  pasta: '/images/menu/fettuccine-alfredo-pasta.webp',
+};
+
+export function getCategoryFallbackImage(categoryId) {
+  return CATEGORY_FALLBACK_IMAGES[categoryId] || '/images/hero/hero-menu.webp';
+}
+
 export function getFeaturedMenuItems() {
-  return MENU_ITEMS.filter((item) => item.featured);
+  const priorityIds = [
+    'bone-marrow-steak',
+    'pistachio-crusted-fish',
+    'fettuccine-alfredo-pasta',
+    'molten-lava',
+    'mint-margarita',
+    'cafe-nova-sp-coffee',
+  ];
+  return priorityIds
+    .map((id) => MENU_ITEMS.find((item) => item.id === id))
+    .filter(Boolean);
 }

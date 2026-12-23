@@ -301,34 +301,37 @@ export default function HomeClient() {
           </div>
 
           <div className={styles.expGrid} data-stagger-grid>
-            {signatureCategories.map((cat, idx) => (
-              <Link
-                key={cat.id}
-                href={cat.href}
-                className={`${styles.expCard} ${idx === 0 || idx === 5 ? styles.expWide : ''}`}
-                data-stagger-item
-              >
-                <div className={styles.expImageWrap}>
-                  <EditorialImage
-                    src={cat.image}
-                    alt={cat.title}
-                    label={cat.title}
-                    hint={cat.description}
-                    aspect={idx === 0 || idx === 5 ? '16/10' : '4/5'}
-                    tone={idx % 2 === 0 ? 'dark' : 'cream'}
-                    imgClassName={styles.zoomTarget}
-                  />
-                  <span className={styles.expIndex}>{cat.label}</span>
-                </div>
-                <div className={styles.expBody}>
-                  <h3 className={styles.expTitle}>{cat.title}</h3>
-                  <p className={styles.expDesc}>{cat.description}</p>
-                  <span className={styles.expLink}>
-                    Explore <ArrowRight size={12} strokeWidth={1.6} />
-                  </span>
-                </div>
-              </Link>
-            ))}
+            {signatureCategories.map((cat, idx) => {
+              const isWide = idx === 0 || idx === 3 || idx === 5;
+              return (
+                <Link
+                  key={cat.id}
+                  href={cat.href}
+                  className={`${styles.expCard} ${isWide ? styles.expWide : ''}`}
+                  data-stagger-item
+                >
+                  <div className={styles.expImageWrap}>
+                    <EditorialImage
+                      src={cat.image}
+                      alt={cat.title}
+                      label={cat.title}
+                      hint={cat.description}
+                      aspect={isWide ? '16/10' : '4/5'}
+                      tone={idx % 2 === 0 ? 'dark' : 'cream'}
+                      imgClassName={styles.zoomTarget}
+                    />
+                    <span className={styles.expIndex}>{cat.label}</span>
+                  </div>
+                  <div className={styles.expBody}>
+                    <h3 className={styles.expTitle}>{cat.title}</h3>
+                    <p className={styles.expDesc}>{cat.description}</p>
+                    <span className={styles.expLink}>
+                      Explore <ArrowRight size={12} strokeWidth={1.6} />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -394,7 +397,7 @@ export default function HomeClient() {
       <section className={styles.ambience} data-ambience-section>
         <div className={styles.ambienceMedia} data-ambience-bg>
           <Image
-            src="/images/hero/hero-dining.webp"
+            src="/images/ambience/ambience-hall.webp"
             alt="Warm evening atmosphere inside Café Nova"
             fill
             sizes="100vw"
@@ -482,7 +485,7 @@ export default function HomeClient() {
               <button
                 key={item.id}
                 type="button"
-                className={`${styles.masonryItem} ${idx === 0 || idx === 3 ? styles.masonryWide : ''}`}
+                className={`${styles.masonryItem} ${idx === 0 || idx === 3 || idx === 5 ? styles.masonryWide : ''}`}
                 onClick={() => setLightboxIdx(idx)}
                 data-stagger-item
                 aria-label={`View ${item.title} in lightbox`}

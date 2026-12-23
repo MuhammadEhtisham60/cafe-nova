@@ -10,6 +10,7 @@ import styles from './EditorialImage.module.css';
  */
 export default function EditorialImage({
   src,
+  fallbackSrc,
   alt,
   label,
   hint,
@@ -20,7 +21,24 @@ export default function EditorialImage({
   priority = false,
   onClick,
 }) {
-  const [failed, setFailed] = useState(false);
+  const [stage, setStage] = useState(0); // 0 = src, 1 = fallbackSrc, 2 = archival placeholder
+  const [trackedSrc, setTrackedSrc] = useState(src);
+
+  if (trackedSrc !== src) {
+    setTrackedSrc(src);
+    setStage(0);
+  }
+
+  const activeSrc =
+    stage === 0 ? src : stage === 1 && fallbackSrc ? fallbackSrc : null;
+
+  const handleError = () => {
+    if (stage === 0 && fallbackSrc && fallbackSrc !== src) {
+      setStage(1);
+    } else {
+      setStage(2);
+    }
+  };
 
   return (
     <div
@@ -28,14 +46,14 @@ export default function EditorialImage({
       style={{ aspectRatio: aspect }}
       onClick={onClick}
     >
-      {!failed && src ? (
+      {activeSrc ? (
         <img
-          src={src}
+          src={activeSrc}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
           className={`${styles.img} ${imgClassName}`}
-          onError={() => setFailed(true)}
+          onError={handleError}
         />
       ) : (
         <div className={styles.placeholder} role="img" aria-label={alt}>

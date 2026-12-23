@@ -19,6 +19,7 @@ import {
   MENU_ITEMS,
   formatPKR,
   getCategoryById,
+  getCategoryFallbackImage,
   getItemDisplayPrice,
 } from '@/data/menuData';
 import EditorialImage from './EditorialImage';
@@ -163,6 +164,7 @@ export default function MenuClient() {
         >
           <EditorialImage
             src={item.image}
+            fallbackSrc={getCategoryFallbackImage(item.category)}
             alt={item.name}
             label={item.name}
             hint={`${cat.shortName} · Official Menu`}
@@ -438,6 +440,7 @@ export default function MenuClient() {
             <div className={styles.modalGrid}>
               <EditorialImage
                 src={selectedDish.image}
+                fallbackSrc={getCategoryFallbackImage(selectedDish.category)}
                 alt={selectedDish.name}
                 label={selectedDish.name}
                 hint={getCategoryById(selectedDish.category).name}
